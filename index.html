@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my Valentine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body, html {width:100%;height:100%;overflow:hidden;font-family:'Roboto',sans-serif;}
+  .page {width:100%;height:100%;position:absolute;top:0;left:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:all 1s ease;}
+  .page.active {left:0;}
+  h1 {font-family:'Dancing Script',cursive;font-size:3em;color:#fff;margin-bottom:0.2em;background:linear-gradient(90deg,#ff6a6a,#ffd6e0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeIn 2s ease-in-out;}
+  p {color:#fff;font-size:1.2em;max-width:600px;margin:10px;animation:fadeIn 4s ease-in-out;}
+  .photo {width:250px;height:250px;border-radius:50%;overflow:hidden;margin:20px 0;box-shadow:0 0 20px rgba(255,255,255,0.5);}
+  .photo img {width:100%;height:100%;object-fit:cover;}
+  .hearts {position:absolute;width:100%;height:100%;pointer-events:none;overflow:hidden;}
+  .heart {position:absolute;width:20px;height:20px;background:red;transform:rotate(-45deg);animation:floatUp linear infinite;}
+  .heart::before, .heart::after {content:"";position:absolute;width:20px;height:20px;background:red;border-radius:50%;}
+  .heart::before {top:-10px;left:0;}
+  .heart::after {top:0;left:10px;}
+  button {margin-top:20px;padding:12px 25px;border:none;border-radius:25px;background:#ff6a6a;color:#fff;font-size:1em;cursor:pointer;transition:0.3s;box-shadow:0 0 10px rgba(255,255,255,0.5);}
+  button:hover {transform:scale(1.1);}
+  @keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+  @keyframes floatUp {0% {transform:translateY(100vh) rotate(-45deg);opacity:1;} 100% {transform:translateY(-50vh) rotate(-45deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- Hearts Animation -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>Welcome to my special message just for you!</p>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>To My Love 🌹</h1>
+  <p>
+    You are my sunshine, my happiness, <br>
+    and every beat of my heart belongs to you. <br>
+    Life is brighter because you are in it.
+  </p>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>Forever & Always 💘</h1>
+  <div class="photo">
+    <img src="https://via.placeholder.com/250" alt="Love Photo">
+  </div>
+  <p>
+    I may not always say it, but I love you endlessly. <br>
+    Thank you for being my everything!
+  </p>
+  <button onclick="restart()">Restart 🔄</button>
+</div>
+
+<script>
+  // Floating hearts
+  const heartsContainer = document.getElementById('hearts');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    heart.style.width = (10 + Math.random() * 20) + 'px';
+    heart.style.height = heart.style.width;
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+  setInterval(createHeart, 300);
+
+  // Page navigation
+  const pages = document.querySelectorAll('.page');
+  let current = 0;
+  function nextPage() {
+    pages[current].classList.remove('active');
+    current = (current + 1) % pages.length;
+    pages[current].classList.add('active');
+  }
+  function restart() {
+    pages[current].classList.remove('active');
+    current = 0;
+    pages[current].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
